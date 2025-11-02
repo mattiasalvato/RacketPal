@@ -36,13 +36,7 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-  <script src="js/firebase-config.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/events.js"></script>
-  <script src="js/filters.js"></script>
+  <script src="js/app.js"></script>
   </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
 <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
@@ -55,10 +49,10 @@
 <div class="ml-auto flex items-center gap-4">
 <a href="create_match.html" class="flex items-center justify-center rounded-lg bg-primary/20 px-3 py-1.5 text-sm font-bold text-primary dark:bg-primary/30 dark:text-white">Create</a>
 <div class="relative">
-<a href="user_profile.html"><img class="size-9 rounded-full object-cover" data-alt="User avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALImYv1LzDnv__ZNL5XB2xk4zEKG9stUJ_ZKAZS7YEvZ3FvWwo2_-u3RFfcFGbJX4SjZcjg6lgLVQ5NDll_g4VUPynPmH2A1UstzqmkbwGNg6NGXg8y1Q3QWGhViJ2aOoNhYW_vqr_M53TwsXS5SVv-KcnKnhL3qrkQNPJwp7GTcqR5ffcPcC_nwnCPrWJGOr44ObqApYWEqU-ghblg5e82pZVaumbwbLSc1tDZszLD9hVdoQO2ktG6d64Rj8KhvTs30uBgQvQV1zL"/></a>
+<a href="user_profile.html"><img id="user-avatar" class="size-9 rounded-full object-cover" data-alt="User avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALImYv1LzDnv__ZNL5XB2xk4zEKG9stUJ_ZKAZS7YEvZ3FvWwo2_-u3RFfcFGbJX4SjZcjg6lgLVQ5NDll_g4VUPynPmH2A1UstzqmkbwGNg6NGXg8y1Q3QWGhViJ2aOoNhYW_vqr_M53TwsXS5SVv-KcnKnhL3qrkQNPJwp7GTcqR5ffcPcC_nwnCPrWJGOr44ObqApYWEqU-ghblg5e82pZVaumbwbLSc1tDZszLD9hVdoQO2ktG6d64Rj8KhvTs30uBgQvQV1zL"/></a>
 <span class="absolute bottom-0 right-0 block size-2.5 rounded-full border-2 border-background-light dark:border-background-dark bg-green-500"></span>
 </div>
-<button onclick="logout()">Logout</button>
+<button id="logout-button">Logout</button>
 </div>
 </header>
 <!-- Filters Section -->
