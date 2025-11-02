@@ -56,6 +56,13 @@
       min-height: max(884px, 100dvh);
     }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/chat.js"></script>
   </head>
 <body class="font-display bg-background-light dark:bg-background-dark">
 <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden text-text-primary-light dark:text-text-primary-dark">
@@ -160,6 +167,7 @@
 <div class="px-4 pt-8 space-y-3">
 <button class="w-full rounded-xl bg-primary py-4 text-center font-bold text-white transition-transform duration-200 active:scale-95">Join Match</button>
 <button class="w-full rounded-xl border border-primary bg-transparent py-4 text-center font-bold text-primary transition-transform duration-200 active:scale-95">Cancel Participation</button>
+<button id="delete-event" class="w-full rounded-xl bg-red-500 py-4 text-center font-bold text-white transition-transform duration-200 active:scale-95" style="display: none;">Delete Event</button>
 </div>
 <div class="px-4 pt-8">
 <h3 class="text-lg font-bold leading-tight tracking-[-0.015em] pb-3 text-text-primary-light dark:text-text-primary-dark">Match Chat</h3>
