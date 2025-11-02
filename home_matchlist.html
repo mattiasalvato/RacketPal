@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RacketPal - Find a Match</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1e396b",
+              "background-light": "#f6f7f8",
+              "background-dark": "#13171f",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 pb-3 backdrop-blur-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">sports_tennis</span>
+<h1 class="text-slate-900 dark:text-slate-50 text-xl font-bold leading-tight tracking-[-0.015em]">RacketPal</h1>
+</div>
+<div class="ml-auto flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg bg-primary/20 px-3 py-1.5 text-sm font-bold text-primary dark:bg-primary/30 dark:text-white">Create</button>
+<div class="relative">
+<img class="size-9 rounded-full object-cover" data-alt="User avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALImYv1LzDnv__ZNL5XB2xk4zEKG9stUJ_ZKAZS7YEvZ3FvWwo2_-u3RFfcFGbJX4SjZcjg6lgLVQ5NDll_g4VUPynPmH2A1UstzqmkbwGNg6NGXg8y1Q3QWGhViJ2aOoNhYW_vqr_M53TwsXS5SVv-KcnKnhL3qrkQNPJwp7GTcqR5ffcPcC_nwnCPrWJGOr44ObqApYWEqU-ghblg5e82pZVaumbwbLSc1tDZszLD9hVdoQO2ktG6d64Rj8KhvTs30uBgQvQV1zL"/>
+<span class="absolute bottom-0 right-0 block size-2.5 rounded-full border-2 border-background-light dark:border-background-dark bg-green-500"></span>
+</div>
+</div>
+</header>
+<!-- Filters Section -->
+<div class="flex flex-col gap-4 p-4 pt-2">
+<!-- Sport Chips -->
+<div class="flex gap-3 overflow-x-auto pb-1">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-primary pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Padel</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-slate-200 dark:bg-slate-800 pl-4 pr-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Tennis</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-slate-200 dark:bg-slate-800 pl-4 pr-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Squash</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-slate-200 dark:bg-slate-800 pl-4 pr-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Badminton</p>
+</button>
+</div>
+<!-- Location and Date Filters -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex h-12 w-full items-center justify-start gap-x-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 px-3 text-left">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-xl">location_on</span>
+<div class="flex flex-col">
+<p class="text-xs text-slate-500 dark:text-slate-400">Location</p>
+<p class="text-slate-900 dark:text-slate-50 text-sm font-medium leading-tight">London, UK</p>
+</div>
+</button>
+<button class="flex h-12 w-full items-center justify-start gap-x-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 px-3 text-left">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-xl">calendar_month</span>
+<div class="flex flex-col">
+<p class="text-xs text-slate-500 dark:text-slate-400">Date</p>
+<p class="text-slate-900 dark:text-slate-50 text-sm font-medium leading-tight">Today</p>
+</div>
+</button>
+</div>
+<!-- Distance Slider -->
+<div class="flex w-full flex-col items-start justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-3 pt-4">
+<div class="flex w-full shrink-[3] items-center justify-between">
+<p class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal">Distance</p>
+<p class="text-primary text-sm font-semibold leading-normal">15 km</p>
+</div>
+<div class="flex h-4 w-full items-center gap-4">
+<div class="flex h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700">
+<div class="h-full w-[30%] rounded-full bg-primary"></div>
+<div class="relative">
+<div class="absolute -left-2.5 -top-2 size-5 rounded-full border-4 border-primary bg-white dark:bg-slate-300"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Matches List -->
+<main class="flex flex-col gap-4 p-4 pt-2">
+<h3 class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">Matches Near You</h3>
+<!-- Card 1 -->
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-slate-900/50 shadow-sm transition-shadow hover:shadow-lg">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl" data-alt="Padel court with players in action" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCFSnC-neGcHcDnfISuDyw53UQffTTDK2alB7hdSYQ-bVPZM6fiQwA8K4G0JL9WUGUX4_0nlKKXDu6oMd1vEODd6ivwC2l6C2ofKKXTpbFFiciIwkU4zhl8b9KJGf5boA6eh43FADRlwZrOnwEpuuaiVeRE7zDQmXc0oAcBTIE2NjLbBH_LRuw8g8nX_NZ4n6_g7NNqw-4WlVyb_6o2N5LzCMlil0IM-3b57wGTNHAesMjmpPBz4iYC4J2m13Ah3psG_WEbul_1UByW");'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">3 km away</p>
+<p class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">Advanced Padel Match</p>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<p class="text-base font-normal leading-normal">Sat, Oct 26 ・ 18:00</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-lg">location_on</span>
+<p class="text-base font-normal leading-normal">Central Padel Club</p>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-orange-500">group</span>
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">Intermediate</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-medium leading-normal">
+<span class="truncate">2/4 Spots</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-slate-900/50 shadow-sm transition-shadow hover:shadow-lg">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl" data-alt="Tennis court viewed from the net" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPyjWnptyHEWL1ozdmq2EFSmfQDqjRD6BbE9x23oFjZQsYXoTh5iwPSkwZcXVhSSYYwQeD9CxKtysI1ZselYxV3KV-1Zk35qEdkzSf1PNgbLNd_e-FHaxu3MmR5sv4SOo5S0KdrmGEvITGlfKCOiBs4r1ukCz0j4G-LR8Mr0k7dhd7SWcL6LVm4fcjNZTC2m0Gc-oqZfqCyWfHxhcicYifsNm5srdNeMXMeu64bfc7klUkYvunpactqFxYj8na4qbcVw3_e8BVuK84");'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">8 km away</p>
+<p class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">Friendly Tennis Doubles</p>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<p class="text-base font-normal leading-normal">Sun, Oct 27 ・ 10:00</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-lg">location_on</span>
+<p class="text-base font-normal leading-normal">Regent's Park Tennis Centre</p>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-green-500">group</span>
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">Beginner</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary/20 dark:bg-primary/30 text-primary dark:text-white text-sm font-medium leading-normal">
+<span class="truncate">Full</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-slate-900/50 shadow-sm transition-shadow hover:shadow-lg">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl" data-alt="Indoor Padel court with dramatic lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCoZ4_6sIZk0D6CKOBpNOlVdwPNlifmw67KKHIUnQqwXqc_hJ6Ld91fkc0yco9Y3CZr6w0ITvV-VDgUhqNJ636O6rI4it_AdbBAyepW8JQs2ac6fMv2LABrb4JjnTq9hFa0x1BFnHpLqq3FCgcKeenfwOVe-PBxEtJ6zt5_PtiGHgu5FGLld8jcvUQGZbdWos9iLW6cHtXJzraI7Z7uw-GWx131ofsK78AiTKEhHb7AIhYAj-F0OQuckiGz6PmzneX4SkIXkCdc85ND");'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">12 km away</p>
+<p class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">Padel Singles Challenge</p>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<p class="text-base font-normal leading-normal">Mon, Oct 28 ・ 19:30</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-lg">location_on</span>
+<p class="text-base font-normal leading-normal">Stratford Padel Club</p>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-orange-500">group</span>
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">Intermediate</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-medium leading-normal">
+<span class="truncate">1/2 Spots</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation / FAB placeholder -->
+<div class="h-20"></div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6 z-20">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</div>
+</body></html>

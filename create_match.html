@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create a Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#391e6b", secondary: "#1e386a", "background-light": "#f7f6f8", "background-dark": "#17131f", "text-primary-light": "#1C1C1E", "text-primary-dark": "#FFFFFF", "text-secondary-light": "#8A8A8E", "text-secondary-dark": "#A0A0A5", "border-light": "#E5E5EA", "border-dark": "#3A3A3C"}, fontFamily: {display: "Lexend"}, borderRadius: {DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px"}}}};</script>
+<style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+<style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body>
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden font-display dark:bg-background-dark">
+<div class="flex flex-col h-full">
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center" data-icon="Placeholder" data-size="24px" data-weight="regular">
+</div>
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Create a Match</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-transparent text-secondary gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-secondary">close</span>
+</button>
+</div>
+</div>
+<div class="flex-grow px-4">
+<div class="py-3">
+<h3 class="text-secondary dark:text-secondary tracking-tight text-sm font-medium leading-tight text-left pb-2 pt-2">SPORT</h3>
+<div class="flex h-14 w-full flex-1 items-stretch overflow-hidden rounded-xl bg-background-light p-1 dark:bg-[#2c2c2e]">
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center rounded-lg text-base font-semibold leading-normal text-text-secondary-light transition-all duration-200 has-[:checked]:bg-white has-[:checked]:text-text-primary-light has-[:checked]:shadow-md dark:text-text-secondary-dark has-[:checked]:dark:bg-secondary has-[:checked]:dark:text-white">
+<span class="truncate">Tennis</span>
+<input checked="" class="sr-only" name="sport_selector" type="radio" value="Tennis"/>
+</label>
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center rounded-lg text-base font-semibold leading-normal text-text-secondary-light transition-all duration-200 has-[:checked]:bg-white has-[:checked]:text-text-primary-light has-[:checked]:shadow-md dark:text-text-secondary-dark has-[:checked]:dark:bg-secondary has-[:checked]:dark:text-white">
+<span class="truncate">Padel</span>
+<input class="sr-only" name="sport_selector" type="radio" value="Padel"/>
+</label>
+</div>
+</div>
+<div class="flex max-w-[480px] flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-secondary dark:text-secondary text-sm font-medium leading-normal pb-2">DATE</p>
+<div class="relative flex w-full flex-1 items-stretch">
+<input class="form-input h-14 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl border border-transparent bg-background-light p-[15px] text-base font-normal leading-normal text-text-primary-light placeholder:text-text-secondary-light focus:outline-0 focus:ring-2 focus:ring-secondary/50 dark:border-border-dark dark:bg-[#2c2c2e] dark:text-text-primary-dark dark:placeholder:text-text-secondary-dark" placeholder="Select Date" value=""/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary">calendar_today</span>
+</div>
+</label>
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-secondary dark:text-secondary text-sm font-medium leading-normal pb-2">TIME</p>
+<div class="relative flex w-full flex-1 items-stretch">
+<input class="form-input h-14 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl border border-transparent bg-background-light p-[15px] text-base font-normal leading-normal text-text-primary-light placeholder:text-text-secondary-light focus:outline-0 focus:ring-2 focus:ring-secondary/50 dark:border-border-dark dark:bg-[#2c2c2e] dark:text-text-primary-dark dark:placeholder:text-text-secondary-dark" placeholder="Select Time" value=""/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary">schedule</span>
+</div>
+</label>
+</div>
+<div class="flex max-w-[480px] flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-secondary dark:text-secondary text-sm font-medium leading-normal pb-2">LOCATION</p>
+<div class="relative flex w-full flex-1 items-stretch">
+<input class="form-input h-14 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl border border-transparent bg-background-light p-[15px] pr-12 text-base font-normal leading-normal text-text-primary-light placeholder:text-text-secondary-light focus:outline-0 focus:ring-2 focus:ring-secondary/50 dark:border-border-dark dark:bg-[#2c2c2e] dark:text-text-primary-dark dark:placeholder:text-text-secondary-dark" placeholder="Search for a club" value=""/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary">search</span>
+</div>
+</label>
+</div>
+<div class="flex max-w-[480px] flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-secondary dark:text-secondary text-sm font-medium leading-normal pb-2">COST PER PERSON</p>
+<div class="relative flex w-full flex-1 items-stretch rounded-xl">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 text-secondary dark:text-secondary">$</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-secondary/50 border border-transparent bg-background-light dark:bg-[#2c2c2e] dark:border-border-dark h-14 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark p-[15px] pl-8 text-base font-normal leading-normal" inputmode="decimal" placeholder="0.00" type="text" value=""/>
+</div>
+</label>
+</div>
+</div>
+<div class="flex-grow bg-white dark:bg-background-dark"></div>
+<div class="sticky bottom-0 bg-white dark:bg-background-dark p-4 pt-2">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-secondary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 px-6">
+<span>Create Match</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
