@@ -36,6 +36,7 @@
       min-height: max(884px, 100dvh);
     }
   </style>
+  <script src="js/app.js"></script>
   </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
 <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
@@ -46,11 +47,12 @@
 <h1 class="text-slate-900 dark:text-slate-50 text-xl font-bold leading-tight tracking-[-0.015em]">RacketPal</h1>
 </div>
 <div class="ml-auto flex items-center gap-4">
-<button class="flex items-center justify-center rounded-lg bg-primary/20 px-3 py-1.5 text-sm font-bold text-primary dark:bg-primary/30 dark:text-white">Create</button>
+<a href="create_match.html" class="flex items-center justify-center rounded-lg bg-primary/20 px-3 py-1.5 text-sm font-bold text-primary dark:bg-primary/30 dark:text-white">Create</a>
 <div class="relative">
-<img class="size-9 rounded-full object-cover" data-alt="User avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALImYv1LzDnv__ZNL5XB2xk4zEKG9stUJ_ZKAZS7YEvZ3FvWwo2_-u3RFfcFGbJX4SjZcjg6lgLVQ5NDll_g4VUPynPmH2A1UstzqmkbwGNg6NGXg8y1Q3QWGhViJ2aOoNhYW_vqr_M53TwsXS5SVv-KcnKnhL3qrkQNPJwp7GTcqR5ffcPcC_nwnCPrWJGOr44ObqApYWEqU-ghblg5e82pZVaumbwbLSc1tDZszLD9hVdoQO2ktG6d64Rj8KhvTs30uBgQvQV1zL"/>
+<a href="user_profile.html"><img id="user-avatar" class="size-9 rounded-full object-cover" data-alt="User avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALImYv1LzDnv__ZNL5XB2xk4zEKG9stUJ_ZKAZS7YEvZ3FvWwo2_-u3RFfcFGbJX4SjZcjg6lgLVQ5NDll_g4VUPynPmH2A1UstzqmkbwGNg6NGXg8y1Q3QWGhViJ2aOoNhYW_vqr_M53TwsXS5SVv-KcnKnhL3qrkQNPJwp7GTcqR5ffcPcC_nwnCPrWJGOr44ObqApYWEqU-ghblg5e82pZVaumbwbLSc1tDZszLD9hVdoQO2ktG6d64Rj8KhvTs30uBgQvQV1zL"/></a>
 <span class="absolute bottom-0 right-0 block size-2.5 rounded-full border-2 border-background-light dark:border-background-dark bg-green-500"></span>
 </div>
+<button id="logout-button">Logout</button>
 </div>
 </header>
 <!-- Filters Section -->
@@ -91,16 +93,22 @@
 <div class="flex w-full flex-col items-start justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-3 pt-4">
 <div class="flex w-full shrink-[3] items-center justify-between">
 <p class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal">Distance</p>
-<p class="text-primary text-sm font-semibold leading-normal">15 km</p>
+<p class="text-primary text-sm font-semibold leading-normal" id="distance-value">50 km</p>
 </div>
 <div class="flex h-4 w-full items-center gap-4">
-<div class="flex h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700">
-<div class="h-full w-[30%] rounded-full bg-primary"></div>
-<div class="relative">
-<div class="absolute -left-2.5 -top-2 size-5 rounded-full border-4 border-primary bg-white dark:bg-slate-300"></div>
+<input type="range" min="0" max="50" value="50" class="w-full" id="distance-slider">
 </div>
 </div>
-</div>
+<!-- Relevance Filters -->
+<div id="relevance-filters" class="flex flex-col gap-2">
+    <label class="flex items-center gap-2">
+        <input type="checkbox" id="favorite-sport-filter" checked>
+        <span>Show only my favorite sport</span>
+    </label>
+    <label class="flex items-center gap-2">
+        <input type="checkbox" id="level-filter" checked>
+        <span>Show only my level or similar</span>
+    </label>
 </div>
 </div>
 <!-- Matches List -->

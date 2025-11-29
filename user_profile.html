@@ -48,15 +48,17 @@
       min-height: max(884px, 100dvh);
     }
   </style>
+  <script src="js/app.js"></script>
   </head>
 <body class="font-display bg-background-light dark:bg-background-dark">
 <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
 <div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
 <div class="flex size-12 shrink-0 items-center justify-center">
-<span class="material-symbols-outlined text-primary">arrow_back</span>
+<a href="home_matchlist.html"><span class="material-symbols-outlined text-primary">arrow_back</span></a>
 </div>
 <h2 class="text-secondary dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">My Profile</h2>
-<div class="w-12"></div>
+<div class="w-12">
+</div>
 </div>
 <div class="flex-grow pb-28">
 <div class="flex p-4 @container">
@@ -77,31 +79,31 @@
 </div>
 <h3 class="text-secondary dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">My Game</h3>
 <p class="text-secondary/70 dark:text-gray-400 text-base font-normal leading-normal pt-1 px-4">Preferred Sport</p>
-<div class="grid grid-cols-3 gap-3 p-4">
-<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] ring-2 ring-primary">
+<div class="grid grid-cols-3 gap-3 p-4" id="favorite-sport">
+<button data-sport="Tennis" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] ring-2 ring-primary">
 <span class="truncate">Tennis</span>
 </button>
-<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">
+<button data-sport="Padel" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">
 <span class="truncate">Padel</span>
 </button>
-<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">
+<button data-sport="Both" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">
 <span class="truncate">Both</span>
 </button>
 </div>
 <div class="px-4 py-3">
 <p class="text-secondary/70 dark:text-gray-400 text-base font-normal leading-normal pb-3">Tennis Level</p>
-<div class="grid grid-cols-3 gap-3">
-<button class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Beginner</button>
-<button class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">Intermediate</button>
-<button class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Advanced</button>
+<div class="grid grid-cols-3 gap-3" id="tennis-level">
+<button data-level="Beginner" class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Beginner</button>
+<button data-level="Intermediate" class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">Intermediate</button>
+<button data-level="Advanced" class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Advanced</button>
 </div>
 </div>
 <div class="px-4 py-3">
 <p class="text-secondary/70 dark:text-gray-400 text-base font-normal leading-normal pb-3">Padel Level</p>
-<div class="grid grid-cols-3 gap-3">
-<button class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">Beginner</button>
-<button class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Intermediate</button>
-<button class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Advanced</button>
+<div class="grid grid-cols-3 gap-3" id="padel-level">
+<button data-level="Beginner" class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">Beginner</button>
+<button data-level="Intermediate" class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Intermediate</button>
+<button data-level="Advanced" class="flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-white dark:bg-background-dark/50 text-secondary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark">Advanced</button>
 </div>
 </div>
 <h3 class="text-secondary dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">My Availability</h3>
